@@ -485,7 +485,7 @@ class MapSelectScene extends Phaser.Scene {
     const randY = gy[1] + cardH / 2 + 60;
     const rnd = this.add.rectangle(W / 2, randY, 300, 54, 0x224422)
       .setStrokeStyle(2, 0x00ff88).setInteractive({ useHandCursor: true });
-    this.add.text(W / 2, randY, '🎲  RANDOM CITY', {
+    this.add.text(W / 2, randY, 'RANDOM CITY', {
       fontSize: '20px', fontFamily: 'Arial Black, Arial', color: '#ffffff'
     }).setOrigin(0.5);
     rnd.on('pointerover', () => rnd.setFillStyle(0x336633));
@@ -565,7 +565,7 @@ class GameOverScene extends Phaser.Scene {
     }).setOrigin(0.5);
 
     if (isNewBest) {
-      this.add.text(W / 2, 325, '🏆 NEW HIGH SCORE!', {
+      this.add.text(W / 2, 325, 'NEW HIGH SCORE!', {
         fontSize: '20px', fontFamily: 'Arial Black, Arial', color: '#ffdd00'
       }).setOrigin(0.5);
     } else {
@@ -624,7 +624,7 @@ class GameOverScene extends Phaser.Scene {
     if (!this.sys.isActive()) return;
     if (this._lbLoading) { this._lbLoading.destroy(); this._lbLoading = null; }
     const topY = 462;
-    this.add.text(W / 2, topY, '🌍 GLOBAL TOP 6', {
+    this.add.text(W / 2, topY, 'GLOBAL TOP 6', {
       fontSize: '16px', fontFamily: PIXEL_FONT, color: '#ffdd44'
     }).setOrigin(0.5);
     if (!list.length) {
@@ -693,10 +693,8 @@ class TimeOffScene extends Phaser.Scene {
     const bg = this.add.rectangle(x, y, w, 210, color, 0.95)
       .setStrokeStyle(2, enabled ? 0x44ff88 : 0x333333).setAlpha(a);
 
-    const emoji = { sleep: '😴', eat: '🍔', smoke: '🌿', paydebt: '💸' }[choice];
-    this.add.text(x, y - 60, emoji, { fontSize: '32px' }).setOrigin(0.5).setAlpha(a);
-    this.add.text(x, y - 10, title, {
-      fontSize: '20px', fontFamily: 'Arial Black, Arial', color: '#ffffff', align: 'center'
+    this.add.text(x, y - 30, title, {
+      fontSize: '14px', fontFamily: PIXEL_FONT, color: '#ffffff', align: 'center'
     }).setOrigin(0.5).setAlpha(a);
     this.add.text(x, y + 50, desc, {
       fontSize: '14px', fontFamily: 'Arial', color: '#cccccc', align: 'center'
@@ -734,11 +732,11 @@ class UIScene extends Phaser.Scene {
     this.meterFill = this.add.rectangle(mX, mCY + mH / 2, 20, 2, 0x00ff44)
       .setOrigin(0.5, 1).setScrollFactor(0);
     this.mH = mH; this.mCY = mCY;
-    this.add.text(mX, mCY - mH/2 - 14, '100', { fontSize: '10px', color: '#888', fontFamily: 'Arial' }).setOrigin(0.5).setScrollFactor(0);
-    this.add.text(mX, mCY + mH/2 + 4,  '0',   { fontSize: '10px', color: '#888', fontFamily: 'Arial' }).setOrigin(0.5).setScrollFactor(0);
-    this.add.text(mX, mCY + mH/2 + 20, 'HIGH', { fontSize: '11px', color: '#00ff44', fontFamily: 'Arial Black, Arial' }).setOrigin(0.5).setScrollFactor(0);
+    this.add.text(mX, mCY - mH/2 - 14, '100', { fontSize: '10px', color: '#888', fontFamily: PIXEL_FONT }).setOrigin(0.5).setScrollFactor(0);
+    this.add.text(mX, mCY + mH/2 + 4,  '0',   { fontSize: '10px', color: '#888', fontFamily: PIXEL_FONT }).setOrigin(0.5).setScrollFactor(0);
+    this.add.text(mX, mCY + mH/2 + 20, 'HIGH', { fontSize: '11px', color: '#00ff44', fontFamily: PIXEL_FONT }).setOrigin(0.5).setScrollFactor(0);
     this.highPctText = this.add.text(mX, mCY - mH/2 - 30, '0%', {
-      fontSize: '13px', color: '#00ff44', fontFamily: 'Arial Black, Arial'
+      fontSize: '10px', color: '#00ff44', fontFamily: PIXEL_FONT
     }).setOrigin(0.5).setScrollFactor(0);
 
     // ── HUD texts ──
@@ -753,28 +751,28 @@ class UIScene extends Phaser.Scene {
     }).setOrigin(1, 0).setScrollFactor(0);
 
     this.jobText = this.add.text(W / 2, 10, '', {
-      fontSize: '17px', fontFamily: 'Arial Black, Arial', color: '#ffffff',
+      fontSize: '12px', fontFamily: PIXEL_FONT, color: '#ffffff',
       stroke: '#000', strokeThickness: 3
     }).setOrigin(0.5, 0).setScrollFactor(0);
 
     this.debtText = this.add.text(W / 2, 36, '', {
-      fontSize: '14px', fontFamily: 'Arial', color: '#ff4444',
+      fontSize: '10px', fontFamily: PIXEL_FONT, color: '#ff4444',
       stroke: '#000', strokeThickness: 2
     }).setOrigin(0.5, 0).setScrollFactor(0);
 
     this.rescueText = this.add.text(W / 2, 100, '', {
-      fontSize: '17px', fontFamily: 'Arial Black, Arial', color: '#ff5555',
+      fontSize: '12px', fontFamily: PIXEL_FONT, color: '#ff5555',
       stroke: '#000', strokeThickness: 3
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(60);
 
     // Pizza delivery countdown (shared top-center slot with the patient bar)
     this.pizzaTimerText = this.add.text(W / 2, 62, '', {
-      fontSize: '17px', fontFamily: 'Arial Black, Arial', color: '#ffcc44', stroke: '#000', strokeThickness: 3
+      fontSize: '12px', fontFamily: PIXEL_FONT, color: '#ffcc44', stroke: '#000', strokeThickness: 3
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(60);
 
     // Ambulance patient health bar
     this.patientLabel = this.add.text(W / 2, 60, 'PATIENT', {
-      fontSize: '11px', fontFamily: 'Arial Black, Arial', color: '#ff9999', stroke: '#000', strokeThickness: 2
+      fontSize: '11px', fontFamily: PIXEL_FONT, color: '#ff9999', stroke: '#000', strokeThickness: 2
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(60).setVisible(false);
     this.patientBarBg = this.add.rectangle(W / 2, 84, 204, 12, 0x000000, 0.85)
       .setScrollFactor(0).setDepth(60).setStrokeStyle(1, 0xff5555, 0.6).setVisible(false);
@@ -783,12 +781,12 @@ class UIScene extends Phaser.Scene {
 
     // Difficulty label (under the clock)
     this.diffLabel = this.add.text(W - 12, 84, '', {
-      fontSize: '11px', fontFamily: 'Arial Black, Arial', color: '#999999', stroke: '#000', strokeThickness: 2
+      fontSize: '11px', fontFamily: PIXEL_FONT, color: '#999999', stroke: '#000', strokeThickness: 2
     }).setOrigin(1, 0).setScrollFactor(0).setDepth(60);
 
     // ── "Shaking them" evade bar (top-center, shown only while escaping) ──
     this.shakeLabel = this.add.text(W / 2, 58, 'SHAKING THEM', {
-      fontSize: '12px', fontFamily: 'Arial Black, Arial', color: '#ffff66',
+      fontSize: '12px', fontFamily: PIXEL_FONT, color: '#ffff66',
       stroke: '#000', strokeThickness: 3
     }).setOrigin(0.5, 0).setScrollFactor(0).setDepth(100).setVisible(false);
     this.shakeBarBg = this.add.rectangle(W / 2, 80, 224, 12, 0x000000, 0.85)
@@ -797,12 +795,12 @@ class UIScene extends Phaser.Scene {
       .setOrigin(0, 0.5).setScrollFactor(0).setDepth(101).setVisible(false);
 
     this.fxText = this.add.text(70, H / 2, '', {
-      fontSize: '13px', fontFamily: 'Arial', color: '#88ff44',
+      fontSize: '10px', fontFamily: PIXEL_FONT, color: '#88ff44',
       stroke: '#000', strokeThickness: 2, lineSpacing: 4
     }).setOrigin(0, 0.5).setScrollFactor(0);
 
     // ── Health bar ──
-    this.add.text(12, H - 38, 'HP', { fontSize: '12px', color: '#ff8888', fontFamily: 'Arial Black, Arial' }).setScrollFactor(0);
+    this.add.text(12, H - 38, 'HP', { fontSize: '12px', color: '#ff8888', fontFamily: PIXEL_FONT }).setScrollFactor(0);
     this.add.rectangle(60, H - 30, 120, 16, 0x330000).setOrigin(0, 0.5).setScrollFactor(0);
     this.healthBar = this.add.rectangle(60, H - 30, 120, 16, 0xff3333).setOrigin(0, 0.5).setScrollFactor(0);
 
@@ -813,10 +811,10 @@ class UIScene extends Phaser.Scene {
       this.add.circle(this.speedoCX, this.speedoCY, this.speedoR + 10, 0x000000, 0.5).setScrollFactor(0).setDepth(95);
       this.speedoG = this.add.graphics().setScrollFactor(0).setDepth(96);
       this.speedoNum = this.add.text(this.speedoCX, this.speedoCY + 8, '0', {
-        fontSize: '16px', fontFamily: 'Arial Black, Arial', color: '#ffffff', stroke: '#000', strokeThickness: 2
+        fontSize: '12px', fontFamily: PIXEL_FONT, color: '#ffffff', stroke: '#000', strokeThickness: 2
       }).setOrigin(0.5).setScrollFactor(0).setDepth(97);
       this.add.text(this.speedoCX, this.speedoCY + 24, 'MPH', {
-        fontSize: '9px', fontFamily: 'Arial', color: '#88aacc'
+        fontSize: '9px', fontFamily: PIXEL_FONT, color: '#88aacc'
       }).setOrigin(0.5).setScrollFactor(0).setDepth(97);
     }
 
@@ -825,7 +823,7 @@ class UIScene extends Phaser.Scene {
 
     // ── Clock ──
     this.clockText = this.add.text(W - 12, 62, '8:24 AM', {
-      fontSize: '13px', fontFamily: 'Arial', color: '#aaaacc',
+      fontSize: '10px', fontFamily: PIXEL_FONT, color: '#aaaacc',
       stroke: '#000', strokeThickness: 2
     }).setOrigin(1, 0).setScrollFactor(0);
 
@@ -861,31 +859,31 @@ class UIScene extends Phaser.Scene {
       }).setOrigin(0.5).setScrollFactor(0).setDepth(96);
 
       // Legend
-      this.add.text(MX, MY + MM + 4, '🔴 Hosp  🟠 Pizza  ⚪ You  🟢/🔴 Job', {
-        fontSize: '9px', color: '#888888', fontFamily: 'Arial'
-      }).setScrollFactor(0).setDepth(96);
+      [['Hosp', '#ff5555', 0], ['Pizza', '#ff9900', 36], ['You', '#ffffff', 80], ['Pick', '#55ff55', 108], ['Drop', '#ff5555', 145]].forEach(([label, color, offset]) => {
+        this.add.text(MX + offset, MY + MM + 4, label, { fontSize: '8px', color, fontFamily: PIXEL_FONT }).setScrollFactor(0).setDepth(96);
+      });
 
       // Dynamic dots layer
       this.mmDots = this.add.graphics().setScrollFactor(0).setDepth(97);
     }
 
     // ── Mute button ──
-    this.muteBtn = this.add.text(W - 48, H - 14, '🔊', {
-      fontSize: '16px', fontFamily: 'Arial', backgroundColor: '#224422', padding: { x: 5, y: 3 }
+    this.muteBtn = this.add.text(W - 48, H - 14, SFX.musicMuted ? 'SFX OFF' : 'SFX ON', {
+      fontSize: '8px', fontFamily: PIXEL_FONT, backgroundColor: '#224422', padding: { x: 5, y: 3 }
     }).setOrigin(1, 1).setScrollFactor(0).setDepth(120).setInteractive({ useHandCursor: true });
     this.muteBtn.on('pointerdown', () => {
       const muted = SFX.toggleMute();
-      this.muteBtn.setText(muted ? '🔇' : '🔊');
+      this.muteBtn.setText(muted ? 'SFX OFF' : 'SFX ON');
     });
     this.input.keyboard.on('keydown-M', () => {
       const muted = SFX.toggleMute();
-      this.muteBtn.setText(muted ? '🔇' : '🔊');
+      this.muteBtn.setText(muted ? 'SFX OFF' : 'SFX ON');
     });
 
     // ── Help overlay (? button) ──
     this.helpVisible = false;
     const helpBtn = this.add.text(W - 14, H - 14, '?', {
-      fontSize: '18px', fontFamily: 'Arial Black, Arial', color: '#ffffff',
+      fontSize: '12px', fontFamily: PIXEL_FONT, color: '#ffffff',
       backgroundColor: '#224422', padding: { x: 7, y: 3 }
     }).setOrigin(1, 1).setScrollFactor(0).setDepth(120).setInteractive({ useHandCursor: true });
 
@@ -893,14 +891,14 @@ class UIScene extends Phaser.Scene {
       .setScrollFactor(0).setDepth(121).setStrokeStyle(2, 0x00ff88).setVisible(false);
 
     const helpLines = [
-      ['🎮 CONTROLS',       'WASD / Arrows = drive    SPACE = brake    E = gas / store'],
-      ['💼 JOBS',           'Pick up & deliver pizza or ambulance patients for cash'],
-      ['🌿 GETTING HIGH',   'Smoke weed to raise your high meter. Score = high × time'],
-      ['🚗 SERPENTINE',     'The higher you are, the more your car sways & jerks'],
-      ['⚠️  LOAN SHARK',    'Kill a pedestrian → debt → the crew chases you'],
-      ['💸 PAY DEBT',       'Choose "Pay Debt" at the time off screen to call them off'],
-      ['⛽ GAS STATION',    'Drive close and press E to restore health for $40'],
-      ['🏪 CORNER STORE',   'Buy weed mid shift for $45 with E, no need to wait'],
+      ['CONTROLS',       'WASD / Arrows = drive    SPACE = brake    E = gas / store'],
+      ['JOBS',           'Pick up & deliver pizza or ambulance patients for cash'],
+      ['GETTING HIGH',   'Smoke weed to raise your high meter. Score = high × time'],
+      ['SERPENTINE',     'The higher you are, the more your car sways & jerks'],
+      ['LOAN SHARK',    'Kill a pedestrian → debt → the crew chases you'],
+      ['PAY DEBT',       'Choose "Pay Debt" at the time off screen to call them off'],
+      ['GAS STATION',    'Drive close and press E to restore health for $40'],
+      ['CORNER STORE',   'Buy weed mid shift for $45 with E, no need to wait'],
     ];
     this.helpTexts = helpLines.map(([ label, desc ], i) => {
       const y = H / 2 - 120 + i * 36;
@@ -956,7 +954,7 @@ class UIScene extends Phaser.Scene {
         .setScrollFactor(0).setDepth(depth).setStrokeStyle(2, 0xffffff, 0.5)
         .setInteractive({ useHandCursor: true }).setVisible(false);
       const txt = this.add.text(W / 2, y, label, {
-        fontSize: '19px', fontFamily: 'Arial Black, Arial', color: '#ffffff'
+        fontSize: '13px', fontFamily: PIXEL_FONT, color: '#ffffff'
       }).setOrigin(0.5).setScrollFactor(0).setDepth(depth + 1).setVisible(false);
       btn.on('pointerover', () => btn.setFillStyle(hover));
       btn.on('pointerout',  () => btn.setFillStyle(color));
@@ -965,13 +963,13 @@ class UIScene extends Phaser.Scene {
       return { btn, txt };
     };
 
-    mkBtn(H / 2 - 70, 300, '▶  RESUME', 0x007733, 0x00aa44, () => Bus.emit('touch', 'pause', true), this.pauseObjs, 171);
-    const mute = mkBtn(H / 2, 300, SFX.musicMuted ? '🔇  UNMUTE' : '🔊  MUTE', 0x2a4a6a, 0x3a6390, () => {
+    mkBtn(H / 2 - 70, 300, 'RESUME', 0x007733, 0x00aa44, () => Bus.emit('touch', 'pause', true), this.pauseObjs, 171);
+    const mute = mkBtn(H / 2, 300, SFX.musicMuted ? 'UNMUTE' : 'MUTE', 0x2a4a6a, 0x3a6390, () => {
       const m = SFX.toggleMute();
-      mute.txt.setText(m ? '🔇  UNMUTE' : '🔊  MUTE');
-      if (this.muteBtn) this.muteBtn.setText(m ? '🔇' : '🔊');
+      mute.txt.setText(m ? 'UNMUTE' : 'MUTE');
+      if (this.muteBtn) this.muteBtn.setText(m ? 'SFX OFF' : 'SFX ON');
     }, this.pauseObjs, 171);
-    mkBtn(H / 2 + 70, 300, '⏹  END GAME', 0x8a2222, 0xb03030, () => this.showEndConfirm(true), this.pauseObjs, 171);
+    mkBtn(H / 2 + 70, 300, 'END GAME', 0x8a2222, 0xb03030, () => this.showEndConfirm(true), this.pauseObjs, 171);
 
     // Confirmation dialog (over the pause menu)
     const cpanel = this.add.rectangle(W / 2, H / 2, 500, 240, 0x1a0a0a, 0.98)
@@ -1033,7 +1031,7 @@ class UIScene extends Phaser.Scene {
     hold(W - 100,  bY,       60, '▲',  'up',       0x22aa55);   // gas
     hold(W - 236,  bY,       54, '■',  'brake',    0xcc3333);
     tap (W - 100,  bY - 142, 46, 'USE', 'interact', 0xddaa22, 18);
-    tap (58,       48,       32, '⏸',  'pause',    0x555566, 22);
+    tap (58,       48,       32, 'II',  'pause',    0x555566, 22);
 
     this.buildJoystick();
   }
@@ -1087,13 +1085,13 @@ class UIScene extends Phaser.Scene {
     this.moneyText.setText(`$${Math.floor(this.money)}`);
     this.scoreText.setText(`Score: ${Math.floor(this.score)}`);
     this.jobText.setText(d.jobStatus || '');
-    this.debtText.setText(this.debt > 0 ? `🦈 LOAN SHARK: $${Math.floor(this.debt)} owed` : '');
-    this.rescueText.setText(d.rescue ? `🚑 SAVE THEM! ${d.rescue}s to the hospital!` : '');
+    this.debtText.setText(this.debt > 0 ? `LOAN SHARK: $${Math.floor(this.debt)} owed` : '');
+    this.rescueText.setText(d.rescue ? `SAVE THEM! ${d.rescue}s to the hospital!` : '');
 
     // Pizza delivery countdown
     if (d.pizzaTimer >= 0) {
       const t = d.pizzaTimer, mm = Math.floor(t / 60), ss = t % 60;
-      this.pizzaTimerText.setText(`🍕 ${mm}:${String(ss).padStart(2, '0')} · deliver or it's free`);
+      this.pizzaTimerText.setText(`${mm}:${String(ss).padStart(2, '0')} · deliver or it's free`);
       this.pizzaTimerText.setColor(t <= 15 ? '#ff5555' : '#ffcc44');
     } else this.pizzaTimerText.setText('');
 
@@ -1163,7 +1161,7 @@ class UIScene extends Phaser.Scene {
       const ampm = h24 < 12 ? 'AM' : 'PM';
       const h12  = h24 % 12 || 12;
       const isNight = nightAlpha > 0.05;
-      this.clockText.setText(`${isNight ? '🌙' : '☀️'} ${h12}:${String(min).padStart(2,'0')} ${ampm}`);
+      this.clockText.setText(`${isNight ? 'NIGHT' : 'DAY'} ${h12}:${String(min).padStart(2,'0')} ${ampm}`);
     }
   }
 
@@ -1183,7 +1181,7 @@ class UIScene extends Phaser.Scene {
     const x = Phaser.Math.Between(160, W - 160);
     const y = Phaser.Math.Between(120, H - 120);
     const t = this.add.text(x, y, msg, {
-      fontSize: '21px', fontFamily: 'Arial Black, Arial',
+      fontSize: '12px', fontFamily: PIXEL_FONT,
       color: '#ff2222', stroke: '#000', strokeThickness: 4
     }).setOrigin(0.5).setScrollFactor(0).setDepth(200).setAlpha(0);
     this.tweens.add({
@@ -1333,8 +1331,8 @@ class GameScene extends Phaser.Scene {
     this.physics.add.overlap (this.player, this.hitmen,   this.hitByHitman, null, this);
 
     this.statusText = this.add.text(W / 2, 80, '', {
-      fontSize: '22px', fontFamily: 'Arial Black, Arial', color: '#ffffff',
-      stroke: '#000000', strokeThickness: 5,
+      fontSize: '13px', fontFamily: PIXEL_FONT, color: '#ffffff',
+      stroke: '#000000', strokeThickness: 3, wordWrap: { width: W - 220 }, align: 'center',
       backgroundColor: '#00000099', padding: { x: 12, y: 6 }
     }).setOrigin(0.5).setDepth(60).setScrollFactor(0);
 
@@ -1351,7 +1349,7 @@ class GameScene extends Phaser.Scene {
     SFX.startMusic();
 
     this.time.delayedCall(1800, () => this.startNewShift());
-    this.showStatus(`📍 ${this.mapDef.name} · starting shift soon...`);
+    this.showStatus(`${this.mapDef.name} · starting shift soon...`);
   }
 
   /* ── World ── */
@@ -1434,8 +1432,8 @@ class GameScene extends Phaser.Scene {
               g.fillStyle(0x2e6b28); g.fillCircle(t[0], t[1], 17);
               g.fillStyle(0x3f8a36); g.fillCircle(t[0] - 5, t[1] - 5, 9);
             });
-            this.add.text(bx + bw / 2, by + bh / 2, '🌳 PARK', {
-              fontSize: '15px', fontFamily: 'Arial Black, Arial', color: '#c7efa0', stroke: '#112233', strokeThickness: 3
+            this.add.text(bx + bw / 2, by + bh / 2, 'PARK', {
+              fontSize: '13px', fontFamily: PIXEL_FONT, color: '#c7efa0', stroke: '#112233', strokeThickness: 3
             }).setOrigin(0.5).setDepth(5);
             this.parkArea = { x: px, y: py, w: pw, h: ph };
           } else if (feat.type === 'roundabout') {
@@ -1448,8 +1446,8 @@ class GameScene extends Phaser.Scene {
             const iw = fr * 1.5;
             const wall = this.wallGroup.create(fcx, fcy, 'pixel');
             wall.setVisible(false); wall.setDisplaySize(iw, iw); wall.refreshBody();
-            this.add.text(fcx, fcy - fr - 14, '⛲ PLAZA', {
-              fontSize: '14px', fontFamily: 'Arial Black, Arial', color: '#dfeaf5', stroke: '#112233', strokeThickness: 3
+            this.add.text(fcx, fcy - fr - 14, 'PLAZA', {
+              fontSize: '13px', fontFamily: PIXEL_FONT, color: '#dfeaf5', stroke: '#112233', strokeThickness: 3
             }).setOrigin(0.5).setDepth(5);
           } else if (feat.type === 'lot') {
             // Supermarket at the back + a drivable parking lot with parked cars to weave around
@@ -1471,8 +1469,8 @@ class GameScene extends Phaser.Scene {
               const cwall = this.wallGroup.create(cxp, ry, 'pixel');
               cwall.setVisible(false); cwall.setDisplaySize(26, 46); cwall.refreshBody();
             }));
-            this.add.text(bx + bw / 2, py + storeH / 2, '🛒 MARKET', {
-              fontSize: '15px', fontFamily: 'Arial Black, Arial', color: '#ffffff', stroke: '#000', strokeThickness: 3
+            this.add.text(bx + bw / 2, py + storeH / 2, 'MARKET', {
+              fontSize: '13px', fontFamily: PIXEL_FONT, color: '#ffffff', stroke: '#000', strokeThickness: 3
             }).setOrigin(0.5).setDepth(5);
           } else if (feat.type === 'casino') {
             // Casino with a valet loop: paved ring you drive around, parked limos, neon
@@ -1490,8 +1488,8 @@ class GameScene extends Phaser.Scene {
               const w = this.wallGroup.create(l[0], l[1], 'pixel'); w.setVisible(false);
               w.setDisplaySize(l[2] ? 46 : 26, l[2] ? 26 : 46); w.refreshBody();
             });
-            this.add.text(bx + bw / 2, cby + cbh * 0.42 + 8, '🎰 CASINO', {
-              fontSize: '15px', fontFamily: 'Arial Black, Arial', color: '#ffdd33', stroke: '#3a1030', strokeThickness: 4
+            this.add.text(bx + bw / 2, cby + cbh * 0.42 + 8, 'CASINO', {
+              fontSize: '13px', fontFamily: PIXEL_FONT, color: '#ffdd33', stroke: '#3a1030', strokeThickness: 4
             }).setOrigin(0.5).setDepth(5);
             this.casinoRect = { x: bx, y: by, w: bw, h: bh, limos: feat.valetLimos || 3 };
           }
@@ -1548,8 +1546,8 @@ class GameScene extends Phaser.Scene {
           // pulsing entrance circle
           const hc = this.add.circle(bottomX, bottomY, 14, 0xff4444, 0.85).setDepth(6);
           this.tweens.add({ targets: hc, scaleX: 1.5, scaleY: 1.5, alpha: 0.3, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-          this.add.text(cx, cy + 50, '🏥 HOSPITAL', {
-            fontSize: '16px', fontFamily: 'Arial Black, Arial',
+          this.add.text(cx, cy + 50, 'HOSPITAL', {
+            fontSize: '13px', fontFamily: PIXEL_FONT,
             color: '#ff4444', stroke: '#fff', strokeThickness: 3
           }).setOrigin(0.5).setDepth(5);
         } else if (isPizz) {
@@ -1557,20 +1555,20 @@ class GameScene extends Phaser.Scene {
           // pulsing entrance circle
           const pc = this.add.circle(bottomX, bottomY, 14, 0xff6600, 0.85).setDepth(6);
           this.tweens.add({ targets: pc, scaleX: 1.5, scaleY: 1.5, alpha: 0.3, duration: 900, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
-          this.add.text(cx, cy, '🍕\nPIZZA HQ', {
-            fontSize: '20px', fontFamily: 'Arial Black, Arial',
+          this.add.text(cx, cy, 'PIZZA HQ', {
+            fontSize: '13px', fontFamily: PIXEL_FONT,
             color: '#ffffff', align: 'center', stroke: '#000', strokeThickness: 3
           }).setOrigin(0.5).setDepth(5);
         } else if (isGas) {
           this.gasPos = { x: accessX, y: accessY };
-          this.add.text(cx, cy, '⛽\nGAS', {
-            fontSize: '20px', fontFamily: 'Arial Black, Arial',
+          this.add.text(cx, cy, 'GAS', {
+            fontSize: '13px', fontFamily: PIXEL_FONT,
             color: '#ffff88', align: 'center', stroke: '#000', strokeThickness: 3
           }).setOrigin(0.5).setDepth(5);
         } else if (isStore) {
           this.storePos = { x: accessX, y: accessY };
-          this.add.text(cx, cy, '🏪\nSTORE', {
-            fontSize: '20px', fontFamily: 'Arial Black, Arial',
+          this.add.text(cx, cy, 'STORE', {
+            fontSize: '13px', fontFamily: PIXEL_FONT,
             color: '#aaffaa', align: 'center', stroke: '#000', strokeThickness: 3
           }).setOrigin(0.5).setDepth(5);
         } else {
@@ -1627,8 +1625,8 @@ class GameScene extends Phaser.Scene {
       for (let s = 0; s < 8; s++) { const a = s * Math.PI / 4; g.fillStyle(s % 2 ? 0xff5566 : 0xffcc44); g.fillCircle(wcx + Math.cos(a) * wr, wcy + Math.sin(a) * wr, 6); }
       [0.33, 0.56].forEach(fx => { const bx = WORLD_W * fx, by = deepY + 46; g.fillStyle(0x7a4a2a); g.fillRect(bx - 28, by - 8, 52, 16); g.fillTriangle(bx + 22, by - 8, bx + 40, by, bx + 22, by + 8); g.fillStyle(0xe8e8e8); g.fillRect(bx - 10, by - 19, 17, 12); });
 
-      this.add.text(WORLD_W * 0.24, wt + 30, '🏖️ BEACH', { fontSize: '13px', fontFamily: 'Arial Black, Arial', color: '#5a4620', stroke: '#efe2bd', strokeThickness: 3 }).setOrigin(0.5).setDepth(5);
-      this.add.text(WORLD_W * 0.79, wt + 30, '🎡 PIER', { fontSize: '13px', fontFamily: 'Arial Black, Arial', color: '#ffe4a0', stroke: '#3a2a10', strokeThickness: 3 }).setOrigin(0.5).setDepth(5);
+      this.add.text(WORLD_W * 0.24, wt + 30, 'BEACH', { fontSize: '13px', fontFamily: PIXEL_FONT, color: '#5a4620', stroke: '#efe2bd', strokeThickness: 3 }).setOrigin(0.5).setDepth(5);
+      this.add.text(WORLD_W * 0.79, wt + 30, 'PIER', { fontSize: '13px', fontFamily: PIXEL_FONT, color: '#ffe4a0', stroke: '#3a2a10', strokeThickness: 3 }).setOrigin(0.5).setDepth(5);
     }
 
     // ── Highway on/off ramp at the top edge (cars stream in and out here) ──
@@ -1637,8 +1635,8 @@ class GameScene extends Phaser.Scene {
       g.fillStyle(M.road); g.fillRect(ex - TILE - 24, 0, TILE * 2 + 48, TILE + 40);   // widened ramp mouth
       g.fillStyle(0xffdd44, 0.85);
       for (let k = 0; k < 3; k++) { const yy = 26 + k * 22; g.fillTriangle(ex - 15, yy, ex + 15, yy, ex, yy + 15); }
-      this.add.text(ex, 104, '🛣️ HIGHWAY', {
-        fontSize: '14px', fontFamily: 'Arial Black, Arial', color: '#ffdd66', stroke: '#000', strokeThickness: 3
+      this.add.text(ex, 104, 'HIGHWAY', {
+        fontSize: '13px', fontFamily: PIXEL_FONT, color: '#ffdd66', stroke: '#000', strokeThickness: 3
       }).setOrigin(0.5).setDepth(5);
     }
   }
@@ -1851,8 +1849,8 @@ class GameScene extends Phaser.Scene {
     wall.refreshBody();
     this._roadworkWall = wall;
 
-    this._roadworkItems.push(this.add.text(pick.cx, pick.cy - road / 2 - 8, '🚧 ROAD CLOSED', {
-      fontSize: '11px', fontFamily: 'Arial Black, Arial', color: '#ffcc33', stroke: '#000', strokeThickness: 3
+    this._roadworkItems.push(this.add.text(pick.cx, pick.cy - road / 2 - 8, 'ROAD CLOSED', {
+      fontSize: '11px', fontFamily: PIXEL_FONT, color: '#ffcc33', stroke: '#000', strokeThickness: 3
     }).setOrigin(0.5).setDepth(6));
   }
 
@@ -2036,11 +2034,11 @@ class GameScene extends Phaser.Scene {
     if (this.jobType === 'pizza') {
       this.pickupDest  = { ...this.pizzeriaPos };
       this.dropoffDest = { x: house.x, y: house.y };
-      this.showStatus('🍕 Pizza shift! Head to PIZZA HQ');
+      this.showStatus('Pizza shift! Head to PIZZA HQ');
     } else {
       this.pickupDest  = { x: house.x, y: house.y };
       this.dropoffDest = { ...this.hospitalPos };
-      this.showStatus('🚑 Ambulance shift! Pick up the patient!');
+      this.showStatus('Ambulance shift! Pick up the patient!');
       // pulsing circle on the pickup house
       this._houseCircle = this.add.circle(house.x, house.y, 14, 0x44ddff, 0.85).setDepth(6);
       this.tweens.add({ targets: this._houseCircle, scaleX: 1.5, scaleY: 1.5, alpha: 0.3,
@@ -2063,8 +2061,8 @@ class GameScene extends Phaser.Scene {
         this.hunted = true;
         const cap = boldDay ? 3 : 2;
         this.time.delayedCall(2500, () => this.showStatus(boldDay
-          ? '🦈 You ignored the debt too long. The crew hunts you in broad daylight now!'
-          : '🌙 Night shift. The crew is hunting you. Lose them or pay your debt!'));
+          ? 'You ignored the debt too long. The crew hunts you in broad daylight now!'
+          : 'Night shift. The crew is hunting you. Lose them or pay your debt!'));
         for (let i = 0; i < cap; i++) {
           this.time.delayedCall(6000 + i * 8000, () => { if (this.isOnShift && this.hunted) this.spawnHitman(); });
         }
@@ -2109,15 +2107,15 @@ class GameScene extends Phaser.Scene {
       const aliveCount = this.npcs.getChildren().filter(n => n.alive).length;
       const toSpawn = Math.min(3, 40 - aliveCount);
       if (toSpawn > 0) this._spawnNPCs(toSpawn);
-      this.showStatus(bonus > 0 ? `❤️ Patient delivered! +$${pay}` : `✅ Job complete! +$${pay}`);
+      this.showStatus(bonus > 0 ? `Patient delivered! +$${pay}` : `Job complete! +$${pay}`);
     } else {
-      this.showStatus('⏰ Shift ended, no pay');
+      this.showStatus('Shift ended, no pay');
     }
 
     // Apply any debt racked up mid-shift from extra kills
     if (this.pendingDebt > 0) {
       this.debt += this.pendingDebt;
-      if (this.pendingDebt > 0) this.showStatus(`🦈 +$${this.pendingDebt} added to your debt`);
+      if (this.pendingDebt > 0) this.showStatus(`+$${this.pendingDebt} added to your debt`);
       this.pendingDebt = 0;
     }
 
@@ -2138,7 +2136,7 @@ class GameScene extends Phaser.Scene {
       case 'sleep':
         this.energy = Math.min(100, this.energy + 40);
         this.highLevel = Math.max(0, this.highLevel - 15);   // you sober up a bit while you sleep
-        this.showStatus('😴 You slept it off a little');
+        this.showStatus('You slept it off a little');
         break;
       case 'eat':
         if (this.money >= EAT_COST) {
@@ -2147,7 +2145,7 @@ class GameScene extends Phaser.Scene {
           this.energy = Math.min(100, this.energy + 10);
           // food sobers you up — but far less when you're already blazed (munchies)
           this.highLevel = Math.max(0, this.highLevel - 12 * (1 - this.highLevel / 100));
-          this.showStatus('🍔 Munchies handled');
+          this.showStatus('Munchies handled');
         }
         break;
       case 'smoke':
@@ -2156,7 +2154,7 @@ class GameScene extends Phaser.Scene {
           this.highLevel = Math.min(MAX_HIGH, this.highLevel + HIGH_PER_SMOKE);
           SFX.playSmoke();
           this.cameras.main.flash(600, 0, 160, 40);
-          this.showStatus('🌿 You take a fat rip...');
+          this.showStatus('You take a fat rip...');
         }
         break;
       case 'paydebt':
@@ -2172,9 +2170,9 @@ class GameScene extends Phaser.Scene {
             this.hitmen.clear(true, true);
             this.bullets.clear(true, true);
             this.cameras.main.flash(500, 0, 200, 80);
-            this.showStatus('💸 Debt paid in full. Crew called off!');
+            this.showStatus('Debt paid in full. Crew called off!');
           } else {
-            this.showStatus(`💸 Paid $${Math.floor(pmt)} — $${Math.floor(this.debt)} still owed`);
+            this.showStatus(`Paid $${Math.floor(pmt)} — $${Math.floor(this.debt)} still owed`);
           }
         }
         break;
@@ -2209,13 +2207,13 @@ class GameScene extends Phaser.Scene {
       this.manslaughterCount++;
       if (this.hasLoanShark) {
         this.pendingDebt = (this.pendingDebt || 0) + DEBT_REPEAT;
-        this.showStatus(`💀 MANSLAUGHTER! +$${DEBT_REPEAT} owed`);
+        this.showStatus(`MANSLAUGHTER! +$${DEBT_REPEAT} owed`);
       } else if (this.manslaughterCount >= this.diff.killsBeforeJail) {
-        this.showStatus('💀 VEHICULAR MANSLAUGHTER!');
+        this.showStatus('VEHICULAR MANSLAUGHTER!');
         this.time.delayedCall(1500, () => this.activateLoanShark());
       } else {
         const left = this.diff.killsBeforeJail - this.manslaughterCount;
-        this.showStatus(`💀 Manslaughter! ${left} more and the loan shark comes for you...`);
+        this.showStatus(`Manslaughter! ${left} more and the loan shark comes for you...`);
       }
       return;
     }
@@ -2225,9 +2223,9 @@ class GameScene extends Phaser.Scene {
     if (this.jobType === 'ambulance' && !this.rescueActive) {
       this.startRescue(npc);
     } else if (this.jobType === 'ambulance') {
-      this.showStatus('😖 You clipped someone, one patient at a time!');
+      this.showStatus('You clipped someone, one patient at a time!');
     } else {
-      this.showStatus('😖 You clipped a pedestrian, ease off the gas!');
+      this.showStatus('You clipped a pedestrian, ease off the gas!');
     }
   }
 
@@ -2240,7 +2238,7 @@ class GameScene extends Phaser.Scene {
     this.tweens.add({ targets: this._rescueCircle, scaleX: 1.6, scaleY: 1.6, alpha: 0.3, duration: 700, yoyo: true, repeat: -1, ease: 'Sine.easeInOut' });
     this.cameras.main.flash(300, 200, 120, 0);
     SFX.playSiren();
-    this.showStatus('🚑 Injured! Rush them to the HOSPITAL to save them!');
+    this.showStatus('Injured! Rush them to the HOSPITAL to save them!');
   }
 
   endRescue(saved) {
@@ -2250,9 +2248,9 @@ class GameScene extends Phaser.Scene {
       this.money += 150; this.score += 200;
       this.cameras.main.flash(400, 0, 200, 80);
       SFX.playDropoff();
-      this.showStatus('❤️ You saved them! +$150');
+      this.showStatus('You saved them! +$150');
     } else {
-      this.showStatus('💀 They didn\'t make it...');
+      this.showStatus('They didn\'t make it...');
       if (!this.hasLoanShark) this.activateLoanShark();
       else this.pendingDebt = (this.pendingDebt || 0) + DEBT_REPEAT;
     }
@@ -2265,7 +2263,7 @@ class GameScene extends Phaser.Scene {
     this.playerSpeed *= 0.5;
     SFX.playBulletWhiz();
     this.takeDamage(15, false);
-    const msgs = ['🔫 They got you!', '💥 Shot!', '😱 Watch out!', '🩸 Hit!'];
+    const msgs = ['They got you!', 'Shot!', 'Watch out!', 'Hit!'];
     this.showStatus(Phaser.Utils.Array.GetRandom(msgs));
   }
 
@@ -2282,7 +2280,7 @@ class GameScene extends Phaser.Scene {
     this.nightsOwed = 0;
     this.money = Math.max(0, this.money) + 300;
     this.cameras.main.flash(800, 180, 0, 0);
-    this.showStatus(`🦈 Loan Shark bailed you out! $${DEBT_PER_KILL} debt — pay it down or the crew hunts you after dark.`);
+    this.showStatus(`Loan Shark bailed you out! $${DEBT_PER_KILL} debt — pay it down or the crew hunts you after dark.`);
   }
 
   loseTheCrew() {
@@ -2291,7 +2289,7 @@ class GameScene extends Phaser.Scene {
     this.hitmen.clear(true, true);
     this.bullets.clear(true, true);
     this.cameras.main.flash(400, 0, 140, 60);
-    this.showStatus('🏁 LOST THEM! The crew gave up, for now.');
+    this.showStatus('LOST THEM! The crew gave up, for now.');
   }
 
   spawnHitman() {
@@ -2337,7 +2335,7 @@ class GameScene extends Phaser.Scene {
     this.tweens.add({ targets: this.player, alpha: 0.3, duration: 120, yoyo: true, repeat: 4,
       onComplete: () => this.player.setAlpha(1) });
     this.takeDamage(35, false);
-    if (this.gameActive) this.showStatus('💥 Rammed the crew off, but it cost you!');
+    if (this.gameActive) this.showStatus('Rammed the crew off, but it cost you!');
   }
 
   /* ── High Effects ── */
@@ -2363,11 +2361,11 @@ class GameScene extends Phaser.Scene {
       this.paranoidTimer -= delta;
       if (this.paranoidTimer <= 0) {
         const pool = [
-          '👁 IS THAT A COP?!', 'THEY KNOW', '😱 SOMEONE IS FOLLOWING YOU',
-          '🌀 THE ROAD IS BREATHING', '🐍 DID YOU SEE THAT SNAKE',
-          '🚔 POLICE EVERYWHERE', '💀 AM I DYING??', '🌈 WOAHHHHHH',
+          'IS THAT A COP?!', 'THEY KNOW', 'SOMEONE IS FOLLOWING YOU',
+          'THE ROAD IS BREATHING', 'DID YOU SEE THAT SNAKE',
+          'POLICE EVERYWHERE', 'AM I DYING??', 'WOAHHHHHH',
           'ARE MY HANDS REAL', 'THE BUILDING IS MOVING',
-          '😰 TOO HIGH TOO HIGH', 'WHY IS EVERYTHING GREEN',
+          'TOO HIGH TOO HIGH', 'WHY IS EVERYTHING GREEN',
         ];
         Bus.emit('paranoid', Phaser.Utils.Array.GetRandom(pool));
         this.paranoidTimer = Math.max(600, 3500 - hl * 22);
@@ -2382,7 +2380,7 @@ class GameScene extends Phaser.Scene {
       } else if (Math.random() < dt * 0.008 * (hl / 100)) {
         this.controlsInverted = true;
         this.invertTimer = 1800 + Math.random() * 2200;
-        Bus.emit('paranoid', '🔄 CONTROLS REVERSED!');
+        Bus.emit('paranoid', 'CONTROLS REVERSED!');
       }
     }
 
@@ -2414,24 +2412,24 @@ class GameScene extends Phaser.Scene {
       }
     };
 
-    trySpot(this.gasPos, '⛽ [E] Refuel $40 (+50 HP)', () => {
+    trySpot(this.gasPos, '[E] Refuel $40 (+50 HP)', () => {
       if (this.money >= 40) {
         this.money -= 40;
         this.health = Math.min(100, this.health + 50);
         SFX.playPickup();
-        this.showStatus('⛽ Refueled! +50 HP');
+        this.showStatus('Refueled! +50 HP');
       } else {
         this.showStatus('Not enough cash!');
       }
     });
 
-    trySpot(this.storePos, `🏪 [E] Buy weed — $${SMOKE_COST}`, () => {
+    trySpot(this.storePos, `[E] Buy weed — $${SMOKE_COST}`, () => {
       if (this.money >= SMOKE_COST) {
         this.money -= SMOKE_COST;
         this.highLevel = Math.min(MAX_HIGH, this.highLevel + HIGH_PER_SMOKE);
         SFX.playSmoke();
         this.cameras.main.flash(400, 0, 160, 40);
-        this.showStatus('🌿 Bought weed! Getting high...');
+        this.showStatus('Bought weed! Getting high...');
       } else {
         this.showStatus('Not enough cash!');
       }
@@ -2466,12 +2464,12 @@ class GameScene extends Phaser.Scene {
         SFX.playPickup();
         let msg;
         if (this.jobType === 'pizza') {
-          msg = '🍕 Pizza picked up! Deliver it!';
+          msg = 'Pizza picked up! Deliver it!';
         } else {
           // Randomised patient — sometimes stable, sometimes critical
           const critical = Math.random() < this.diff.criticalChance;
           this.patientHealth = critical ? Phaser.Math.Between(30, 55) : Phaser.Math.Between(70, 100);
-          msg = critical ? '🚑 CRITICAL patient! Race to the Hospital!' : '🚑 Patient loaded! Drive to Hospital!';
+          msg = critical ? 'CRITICAL patient! Race to the Hospital!' : 'Patient loaded! Drive to Hospital!';
         }
         this.showStatus(msg);
       } else {
@@ -2498,8 +2496,8 @@ class GameScene extends Phaser.Scene {
     if (this.isInTimeOff) return 'Time off...';
     if (!this.isOnShift)  return '';
     if (this.jobType === 'pizza')
-      return this.jobPhase === 'pickup' ? '🍕 → Pizza HQ' : '🍕 → Deliver to house';
-    return this.jobPhase === 'pickup' ? '🚑 → Pick up patient' : '🚑 → Drive to Hospital';
+      return this.jobPhase === 'pickup' ? 'Pizza HQ' : 'Deliver to house';
+    return this.jobPhase === 'pickup' ? 'Pick up patient' : 'Drive to Hospital';
   }
 
   triggerGameOver(reason, win = false) {
@@ -2691,7 +2689,7 @@ class GameScene extends Phaser.Scene {
     if (this.isOnShift && this.jobType === 'ambulance' && this.jobPhase === 'dropoff' && this.patientHealth > 0) {
       this.patientHealth = Math.max(0, this.patientHealth - this.diff.patientDrain * dt);
       if (this.patientHealth <= 0) {
-        this.showStatus('💀 You lost the patient...');
+        this.showStatus('You lost the patient...');
         this.patientHealth = 0;
         this.endShift(false);
       }
