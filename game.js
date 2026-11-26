@@ -1091,7 +1091,7 @@ class UIScene extends Phaser.Scene {
     // Pizza delivery countdown
     if (d.pizzaTimer >= 0) {
       const t = d.pizzaTimer, mm = Math.floor(t / 60), ss = t % 60;
-      this.pizzaTimerText.setText(`${mm}:${String(ss).padStart(2, '0')} · deliver or it's free`);
+      this.pizzaTimerText.setText(`${mm}:${String(ss).padStart(2, '0')} · Time remaining`);
       this.pizzaTimerText.setColor(t <= 15 ? '#ff5555' : '#ffcc44');
     } else this.pizzaTimerText.setText('');
 
