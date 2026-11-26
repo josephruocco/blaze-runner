@@ -352,22 +352,22 @@ class MenuScene extends Phaser.Scene {
 
     // Minimal instructions
     this.add.text(W / 2, H / 2 + 50, 'Stay as high as possible, for as long as possible.', {
-      fontSize: '18px', fontFamily: 'Arial', color: '#cfe8d6', fontStyle: 'italic'
+      fontSize: '14px', fontFamily: PIXEL_FONT, color: '#f8e9cb'
     }).setOrigin(0.5);
 
     this.add.text(W / 2, H / 2 + 90, 'WASD / Arrows: drive   SHIFT: sprint   SPACE: brake   E: interact   ?: help', {
-      fontSize: '15px', fontFamily: 'Arial', color: '#8aa596'
+      fontSize: '11px', fontFamily: PIXEL_FONT, color: '#8aa596'
     }).setOrigin(0.5);
 
     const best = parseInt(localStorage.getItem('stonerHighScore') || '0');
     if (best > 0) {
-      this.add.text(W / 2, H / 2 + 124, `🏆 Best Score: ${best}`, {
-        fontSize: '15px', fontFamily: 'Arial Black, Arial', color: '#ffdd00'
+      this.add.text(W / 2, H / 2 + 124, `Best Score: ${best}`, {
+        fontSize: '12px', fontFamily: PIXEL_FONT, color: '#ffdd00'
       }).setOrigin(0.5);
     }
 
-    this.add.text(W / 2, H - 34, '⚠ Photosensitivity warning: contains flashing, screen shake & motion that may cause dizziness.', {
-      fontSize: '12px', fontFamily: 'Arial', color: '#c9a24b'
+    this.add.text(W / 2, H - 45, 'Photosensitivity warning: contains flashing, screen shake & motion that may cause dizziness.', {
+      fontSize: '9px', fontFamily: PIXEL_FONT, color: '#c9a24b'
     }).setOrigin(0.5);
 
     // Start button
